@@ -3,7 +3,10 @@ import { StatusBar } from 'expo-status-bar'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { StyleSheet, View } from 'react-native'
+import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-native-paper'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
 import ElectricityInfo from './src/components/ElectricityInfo'
+import { useAppSettings } from './src/hooks/useElectricityWithZustand'
 
 // Crear una instancia de QueryClient
 const queryClient = new QueryClient({
@@ -17,13 +20,53 @@ const queryClient = new QueryClient({
   },
 })
 
+// Tema personalizado para la aplicación
+const customLightTheme = {
+  ...MD3LightTheme,
+  colors: {
+    ...MD3LightTheme.colors,
+    primary: '#667eea',
+    secondary: '#00d2d3',
+    background: '#667eea',
+    surface: 'rgba(255, 255, 255, 0.1)',
+    onSurface: '#ffffff',
+    error: '#ff4757',
+  },
+}
+
+const customDarkTheme = {
+  ...MD3DarkTheme,
+  colors: {
+    ...MD3DarkTheme.colors,
+    primary: '#667eea',
+    secondary: '#00d2d3',
+    background: '#1a1a1a',
+    surface: 'rgba(255, 255, 255, 0.05)',
+    onSurface: '#ffffff',
+    error: '#ff4757',
+  },
+}
+
+function AppContent() {
+  const { isDarkMode } = useAppSettings()
+  const theme = isDarkMode ? customDarkTheme : customLightTheme
+
+  return (
+    <PaperProvider theme={theme}>
+      <SafeAreaProvider>
+        <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+          <StatusBar style="light" />
+          <ElectricityInfo />
+        </View>
+      </SafeAreaProvider>
+    </PaperProvider>
+  )
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <View style={styles.container}>
-        <StatusBar style="light" />
-        <ElectricityInfo />
-      </View>
+      <AppContent />
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   )
@@ -32,6 +75,5 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#667eea',
   },
 })

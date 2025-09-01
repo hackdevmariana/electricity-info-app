@@ -1,16 +1,24 @@
 import React from 'react'
 import {
   View,
-  Text,
-  TouchableOpacity,
   StyleSheet,
-  Switch,
   ScrollView,
 } from 'react-native'
+import { 
+  Text, 
+  Card, 
+  Button, 
+  Switch, 
+  useTheme,
+  Chip,
+  List,
+  Divider
+} from 'react-native-paper'
 import { Ionicons } from '@expo/vector-icons'
 import { useAppSettings } from '../hooks/useElectricityWithZustand'
 
 const SettingsPanel: React.FC = () => {
+  const theme = useTheme()
   const {
     region,
     refreshInterval,
@@ -30,139 +38,135 @@ const SettingsPanel: React.FC = () => {
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Configuración</Text>
+      <Text variant="displaySmall" style={styles.title}>
+        Configuración
+      </Text>
 
       {/* Región */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Región</Text>
-        <View style={styles.optionsContainer}>
-          {regions.map((reg) => (
-            <TouchableOpacity
-              key={reg}
-              style={[
-                styles.optionButton,
-                region === reg && styles.optionButtonActive,
-              ]}
-              onPress={() => setRegion(reg)}
-            >
-              <Text
-                style={[
-                  styles.optionText,
-                  region === reg && styles.optionTextActive,
-                ]}
+      <Card style={styles.section} mode="outlined">
+        <Card.Content>
+          <Text variant="titleLarge" style={styles.sectionTitle}>
+            Región
+          </Text>
+          <View style={styles.optionsContainer}>
+            {regions.map((reg) => (
+              <Chip
+                key={reg}
+                selected={region === reg}
+                onPress={() => setRegion(reg)}
+                style={styles.chip}
+                textStyle={styles.chipText}
+                selectedColor={theme.colors.secondary}
               >
                 {reg}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-      </View>
+              </Chip>
+            ))}
+          </View>
+        </Card.Content>
+      </Card>
 
       {/* Intervalo de actualización */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Intervalo de actualización</Text>
-        <View style={styles.optionsContainer}>
-          {intervals.map((interval) => (
-            <TouchableOpacity
-              key={interval}
-              style={[
-                styles.optionButton,
-                refreshInterval === interval && styles.optionButtonActive,
-              ]}
-              onPress={() => setRefreshInterval(interval)}
-            >
-              <Text
-                style={[
-                  styles.optionText,
-                  refreshInterval === interval && styles.optionTextActive,
-                ]}
+      <Card style={styles.section} mode="outlined">
+        <Card.Content>
+          <Text variant="titleLarge" style={styles.sectionTitle}>
+            Intervalo de actualización
+          </Text>
+          <View style={styles.optionsContainer}>
+            {intervals.map((interval) => (
+              <Chip
+                key={interval}
+                selected={refreshInterval === interval}
+                onPress={() => setRefreshInterval(interval)}
+                style={styles.chip}
+                textStyle={styles.chipText}
+                selectedColor={theme.colors.secondary}
               >
                 {interval} min
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-      </View>
+              </Chip>
+            ))}
+          </View>
+        </Card.Content>
+      </Card>
 
       {/* Configuraciones */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Opciones</Text>
-        
-        <View style={styles.settingRow}>
-          <View style={styles.settingInfo}>
-            <Ionicons name="notifications" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.settingLabel}>Notificaciones</Text>
-          </View>
-          <Switch
-            value={notifications}
-            onValueChange={toggleNotifications}
-            trackColor={{ false: 'rgba(255, 255, 255, 0.3)', true: '#00d2d3' }}
-            thumbColor={notifications ? '#ffffff' : '#f4f3f4'}
+      <Card style={styles.section} mode="outlined">
+        <Card.Content>
+          <Text variant="titleLarge" style={styles.sectionTitle}>
+            Opciones
+          </Text>
+          
+          <List.Item
+            title="Notificaciones"
+            left={(props) => <List.Icon {...props} icon="bell" />}
+            right={() => (
+              <Switch
+                value={notifications}
+                onValueChange={toggleNotifications}
+                color={theme.colors.secondary}
+              />
+            )}
+            style={styles.listItem}
           />
-        </View>
-
-        <View style={styles.settingRow}>
-          <View style={styles.settingInfo}>
-            <Ionicons name="moon" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.settingLabel}>Modo oscuro</Text>
-          </View>
-          <Switch
-            value={darkMode}
-            onValueChange={toggleDarkMode}
-            trackColor={{ false: 'rgba(255, 255, 255, 0.3)', true: '#00d2d3' }}
-            thumbColor={darkMode ? '#ffffff' : '#f4f3f4'}
+          
+          <Divider />
+          
+          <List.Item
+            title="Modo oscuro"
+            left={(props) => <List.Icon {...props} icon="moon-waning-crescent" />}
+            right={() => (
+              <Switch
+                value={darkMode}
+                onValueChange={toggleDarkMode}
+                color={theme.colors.secondary}
+              />
+            )}
+            style={styles.listItem}
           />
-        </View>
-
-        <View style={styles.settingRow}>
-          <View style={styles.settingInfo}>
-            <Ionicons name="language" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.settingLabel}>Idioma</Text>
-          </View>
-          <View style={styles.languageButtons}>
-            <TouchableOpacity
-              style={[
-                styles.languageButton,
-                language === 'es' && styles.languageButtonActive,
-              ]}
-              onPress={() => setLanguage('es')}
-            >
-              <Text
-                style={[
-                  styles.languageText,
-                  language === 'es' && styles.languageTextActive,
-                ]}
-              >
-                ES
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.languageButton,
-                language === 'en' && styles.languageButtonActive,
-              ]}
-              onPress={() => setLanguage('en')}
-            >
-              <Text
-                style={[
-                  styles.languageText,
-                  language === 'en' && styles.languageTextActive,
-                ]}
-              >
-                EN
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
+          
+          <Divider />
+          
+          <List.Item
+            title="Idioma"
+            left={(props) => <List.Icon {...props} icon="translate" />}
+            right={() => (
+              <View style={styles.languageButtons}>
+                <Chip
+                  selected={language === 'es'}
+                  onPress={() => setLanguage('es')}
+                  style={styles.languageChip}
+                  selectedColor={theme.colors.secondary}
+                >
+                  ES
+                </Chip>
+                <Chip
+                  selected={language === 'en'}
+                  onPress={() => setLanguage('en')}
+                  style={styles.languageChip}
+                  selectedColor={theme.colors.secondary}
+                >
+                  EN
+                </Chip>
+              </View>
+            )}
+            style={styles.listItem}
+          />
+        </Card.Content>
+      </Card>
 
       {/* Reset */}
-      <View style={styles.section}>
-        <TouchableOpacity style={styles.resetButton} onPress={resetSettings}>
-          <Ionicons name="refresh" size={18} color="#ffffff" />
-          <Text style={styles.resetButtonText}>Restablecer configuración</Text>
-        </TouchableOpacity>
-      </View>
+      <Card style={styles.section} mode="outlined">
+        <Card.Content>
+          <Button 
+            mode="contained"
+            onPress={resetSettings}
+            icon="refresh"
+            buttonColor={theme.colors.error}
+            style={styles.resetButton}
+          >
+            Restablecer configuración
+          </Button>
+        </Card.Content>
+      </Card>
     </ScrollView>
   )
 }
@@ -173,18 +177,16 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   title: {
-    fontSize: 24,
-    fontWeight: '600',
     color: '#ffffff',
     textAlign: 'center',
     marginBottom: 30,
   },
   section: {
-    marginBottom: 30,
+    marginBottom: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: '500',
     color: '#ffffff',
     marginBottom: 15,
   },
@@ -193,80 +195,25 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 10,
   },
-  optionButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    borderRadius: 8,
-    paddingHorizontal: 15,
+  chip: {
+    marginRight: 8,
+    marginBottom: 8,
+  },
+  chipText: {
+    color: '#ffffff',
+  },
+  listItem: {
     paddingVertical: 8,
-  },
-  optionButtonActive: {
-    backgroundColor: '#00d2d3',
-    borderColor: '#00d2d3',
-  },
-  optionText: {
-    color: 'rgba(255, 255, 255, 0.8)',
-    fontSize: 14,
-  },
-  optionTextActive: {
-    color: '#ffffff',
-    fontWeight: '500',
-  },
-  settingRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  settingInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  settingLabel: {
-    fontSize: 16,
-    color: '#ffffff',
   },
   languageButtons: {
     flexDirection: 'row',
-    gap: 10,
-  },
-  languageButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  languageButtonActive: {
-    backgroundColor: '#00d2d3',
-    borderColor: '#00d2d3',
-  },
-  languageText: {
-    color: 'rgba(255, 255, 255, 0.8)',
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  languageTextActive: {
-    color: '#ffffff',
-  },
-  resetButton: {
-    backgroundColor: '#ff4757',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 15,
-    borderRadius: 8,
     gap: 8,
   },
-  resetButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '500',
+  languageChip: {
+    marginLeft: 4,
+  },
+  resetButton: {
+    marginTop: 10,
   },
 })
 

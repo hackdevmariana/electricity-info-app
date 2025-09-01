@@ -2,16 +2,24 @@ import React from 'react'
 import { 
   StyleSheet, 
   View, 
-  Text, 
-  TouchableOpacity, 
-  ScrollView, 
-  ActivityIndicator,
+  ScrollView,
   Alert 
 } from 'react-native'
+import { 
+  Text, 
+  Card, 
+  Button, 
+  ActivityIndicator, 
+  useTheme,
+  Surface,
+  IconButton,
+  Divider
+} from 'react-native-paper'
 import { Ionicons } from '@expo/vector-icons'
 import { useElectricityWithZustand } from '../hooks/useElectricityWithZustand'
 
 const ElectricityInfo: React.FC = () => {
+  const theme = useTheme()
   const { 
     data, 
     isLoading, 
@@ -31,8 +39,10 @@ const ElectricityInfo: React.FC = () => {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingTitle}>Cargando información de electricidad...</Text>
-        <ActivityIndicator size="large" color="#ffffff" style={styles.spinner} />
+        <Text variant="headlineMedium" style={styles.loadingTitle}>
+          Cargando información de electricidad...
+        </Text>
+        <ActivityIndicator size="large" color={theme.colors.onSurface} style={styles.spinner} />
       </View>
     )
   }
@@ -40,70 +50,105 @@ const ElectricityInfo: React.FC = () => {
   if (error) {
     return (
       <View style={styles.errorContainer}>
-        <Text style={styles.errorTitle}>Error al cargar los datos</Text>
-        <Text style={styles.errorMessage}>{error.message}</Text>
-        <TouchableOpacity style={styles.retryButton} onPress={handleRetry}>
-          <Text style={styles.retryButtonText}>Reintentar</Text>
-        </TouchableOpacity>
+        <Text variant="headlineMedium" style={styles.errorTitle}>
+          Error al cargar los datos
+        </Text>
+        <Text variant="bodyMedium" style={styles.errorMessage}>
+          {error.message}
+        </Text>
+        <Button 
+          mode="contained" 
+          onPress={handleRetry}
+          style={styles.retryButton}
+          buttonColor={theme.colors.error}
+        >
+          Reintentar
+        </Button>
       </View>
     )
   }
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
-      <Text style={styles.title}>Información de Electricidad</Text>
+      <Text variant="displaySmall" style={styles.title}>
+        Información de Electricidad
+      </Text>
       
       <View style={styles.infoGrid}>
-        <View style={styles.infoCard}>
-          <View style={styles.cardHeader}>
-            <Ionicons name="flash" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.cardTitle}>Precio Actual</Text>
-          </View>
-          <Text style={styles.price}>{data?.currentPrice} {data?.unit}</Text>
-        </View>
+        <Card style={styles.infoCard} mode="outlined">
+          <Card.Content>
+            <View style={styles.cardHeader}>
+              <Ionicons name="flash" size={24} color={theme.colors.secondary} />
+              <Text variant="titleMedium" style={styles.cardTitle}>
+                Precio Actual
+              </Text>
+            </View>
+            <Text variant="displaySmall" style={styles.price}>
+              {data?.currentPrice} {data?.unit}
+            </Text>
+          </Card.Content>
+        </Card>
 
-        <View style={styles.infoCard}>
-          <View style={styles.cardHeader}>
-            <Ionicons name="location" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.cardTitle}>Región</Text>
-          </View>
-          <Text style={styles.cardValue}>{data?.region}</Text>
-        </View>
+        <Card style={styles.infoCard} mode="outlined">
+          <Card.Content>
+            <View style={styles.cardHeader}>
+              <Ionicons name="location" size={24} color={theme.colors.secondary} />
+              <Text variant="titleMedium" style={styles.cardTitle}>
+                Región
+              </Text>
+            </View>
+            <Text variant="headlineSmall" style={styles.cardValue}>
+              {data?.region}
+            </Text>
+          </Card.Content>
+        </Card>
 
-        <View style={styles.infoCard}>
-          <View style={styles.cardHeader}>
-            <Ionicons name="leaf" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.cardTitle}>Energía Renovable</Text>
-          </View>
-          <Text style={styles.cardValue}>{data?.renewablePercentage}%</Text>
-        </View>
+        <Card style={styles.infoCard} mode="outlined">
+          <Card.Content>
+            <View style={styles.cardHeader}>
+              <Ionicons name="leaf" size={24} color={theme.colors.secondary} />
+              <Text variant="titleMedium" style={styles.cardTitle}>
+                Energía Renovable
+              </Text>
+            </View>
+            <Text variant="headlineSmall" style={styles.cardValue}>
+              {data?.renewablePercentage}%
+            </Text>
+          </Card.Content>
+        </Card>
 
-        <View style={styles.infoCard}>
-          <View style={styles.cardHeader}>
-            <Ionicons name="time" size={20} color="rgba(255, 255, 255, 0.8)" />
-            <Text style={styles.cardTitle}>Última Actualización</Text>
-          </View>
-          <Text style={styles.cardValue}>
-            {new Date(data?.timestamp || '').toLocaleString('es-ES')}
-          </Text>
-        </View>
+        <Card style={styles.infoCard} mode="outlined">
+          <Card.Content>
+            <View style={styles.cardHeader}>
+              <Ionicons name="time" size={24} color={theme.colors.secondary} />
+              <Text variant="titleMedium" style={styles.cardTitle}>
+                Última Actualización
+              </Text>
+            </View>
+            <Text variant="bodyLarge" style={styles.cardValue}>
+              {new Date(data?.timestamp || '').toLocaleString('es-ES')}
+            </Text>
+          </Card.Content>
+        </Card>
       </View>
 
-      <TouchableOpacity 
-        style={[styles.refreshButton, isRefreshing && styles.refreshButtonDisabled]}
+      <Button 
+        mode="contained"
         onPress={handleRefresh}
         disabled={isRefreshing}
+        loading={isRefreshing}
+        icon={({ size, color }) => (
+          <Ionicons 
+            name="refresh" 
+            size={size} 
+            color={color}
+          />
+        )}
+        style={styles.refreshButton}
+        buttonColor={theme.colors.secondary}
       >
-        <Ionicons 
-          name="refresh" 
-          size={18} 
-          color="#ffffff" 
-          style={isRefreshing ? styles.spinningIcon : null}
-        />
-        <Text style={styles.refreshButtonText}>
-          {isRefreshing ? 'Actualizando...' : 'Actualizar Datos'}
-        </Text>
-      </TouchableOpacity>
+        {isRefreshing ? 'Actualizando...' : 'Actualizar Datos'}
+      </Button>
     </ScrollView>
   )
 }
@@ -117,8 +162,6 @@ const styles = StyleSheet.create({
     paddingTop: 60,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '300',
     color: '#ffffff',
     textAlign: 'center',
     marginBottom: 30,
@@ -130,11 +173,8 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   infoCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 12,
-    padding: 20,
     marginBottom: 15,
-    borderWidth: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   cardHeader: {
@@ -143,43 +183,20 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   cardTitle: {
-    fontSize: 16,
-    fontWeight: '400',
     color: 'rgba(255, 255, 255, 0.8)',
     marginLeft: 8,
   },
   price: {
-    fontSize: 24,
-    fontWeight: '600',
     color: '#00d2d3',
+    fontWeight: '600',
   },
   cardValue: {
-    fontSize: 18,
-    fontWeight: '600',
     color: '#ffffff',
+    fontWeight: '600',
   },
   refreshButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    borderRadius: 8,
-    padding: 15,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
     alignSelf: 'center',
-  },
-  refreshButtonDisabled: {
-    opacity: 0.6,
-  },
-  refreshButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '500',
-    marginLeft: 8,
-  },
-  spinningIcon: {
-    transform: [{ rotate: '360deg' }],
+    marginTop: 10,
   },
   loadingContainer: {
     flex: 1,
@@ -188,7 +205,6 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   loadingTitle: {
-    fontSize: 18,
     color: '#ffffff',
     textAlign: 'center',
     marginBottom: 20,
@@ -203,27 +219,17 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   errorTitle: {
-    fontSize: 20,
     color: '#ffffff',
     textAlign: 'center',
     marginBottom: 10,
   },
   errorMessage: {
-    fontSize: 16,
     color: 'rgba(255, 255, 255, 0.8)',
     textAlign: 'center',
     marginBottom: 20,
   },
   retryButton: {
-    backgroundColor: '#ff4757',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 6,
-  },
-  retryButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '500',
+    marginTop: 10,
   },
 })
 

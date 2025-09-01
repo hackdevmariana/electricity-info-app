@@ -9,6 +9,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **Axios**: Cliente HTTP robusto para llamadas a APIs
 - **TypeScript**: Tipado estático para mayor seguridad del código
 - **Expo**: Framework para desarrollo móvil
+- **React Native Paper**: UI components con Material Design
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -20,6 +21,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - Expo
 - @tanstack/react-query
 - Zustand
+- React Native Paper
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -91,6 +93,7 @@ La aplicación está configurada con React Query y Axios para manejar:
 
 ### React Native:
 - **Expo**: Framework para desarrollo móvil multiplataforma
+- **React Native Paper**: Componentes Material Design
 - **Ionicons**: Iconos nativos optimizados para móviles
 - **StyleSheet**: Estilos optimizados para rendimiento móvil
 - **TouchableOpacity**: Componentes táctiles nativos
@@ -101,6 +104,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **DevTools**: Integración con Redux DevTools para debugging
 - **TypeScript**: Tipado completo del estado y acciones
 - **Combinación con React Query**: Sincronización automática entre estado local y caché
+
+### React Native Paper:
+- **Material Design**: Componentes siguiendo las guías de Material Design
+- **Temas**: Sistema de temas claro/oscuro personalizable
+- **Accesibilidad**: Componentes optimizados para accesibilidad
+- **Consistencia**: UI uniforme y profesional
+- **Tipografía**: Sistema de tipografía escalable
 
 ## 🎨 Características del Diseño
 
