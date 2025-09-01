@@ -5,6 +5,7 @@ Una aplicación React moderna para mostrar información sobre electricidad, cons
 ## 🚀 Características
 
 - **React Query**: Manejo eficiente del estado del servidor y caché
+- **Axios**: Cliente HTTP robusto para llamadas a APIs
 - **TypeScript**: Tipado estático para mayor seguridad del código
 - **Vite**: Bundler rápido para desarrollo
 - **Lucide React**: Iconos modernos y consistentes
@@ -17,6 +18,7 @@ Una aplicación React moderna para mostrar información sobre electricidad, cons
 - TypeScript
 - Vite
 - @tanstack/react-query
+- Axios
 - Lucide React
 - CSS3 con efectos modernos
 
@@ -60,14 +62,22 @@ src/
 └── index.css           # Estilos globales
 ```
 
-## 🔧 Configuración de React Query
+## 🔧 Configuración de React Query y Axios
 
-La aplicación está configurada con React Query para manejar:
+La aplicación está configurada con React Query y Axios para manejar:
 
+### React Query:
 - **Caché inteligente**: Los datos se almacenan en caché por 10 minutos
 - **Tiempo de frescura**: Los datos se consideran frescos por 5 minutos
 - **Reintentos**: Hasta 3 intentos en caso de error
 - **DevTools**: Herramientas de desarrollo incluidas
+
+### Axios:
+- **Interceptores**: Logging automático de requests y responses
+- **Manejo de errores**: Centralizado con códigos de estado HTTP
+- **Timeout**: Configurado a 10 segundos
+- **Headers**: Configuración automática de Content-Type
+- **Fallback**: Datos simulados cuando la API no está disponible
 
 ## 🎨 Características del Diseño
 

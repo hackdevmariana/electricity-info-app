@@ -1,27 +1,10 @@
 import React from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Zap, MapPin, Leaf, Clock, RefreshCw } from 'lucide-react'
-
-// Función de ejemplo para simular una API
-const fetchElectricityData = async () => {
-  // Simular delay de red
-  await new Promise(resolve => setTimeout(resolve, 1000))
-  
-  // Datos de ejemplo
-  return {
-    currentPrice: 0.15,
-    unit: 'EUR/kWh',
-    timestamp: new Date().toISOString(),
-    region: 'Madrid',
-    renewablePercentage: 45.2
-  }
-}
+import { useElectricityData, useRefreshElectricityData } from '../hooks/useElectricityData'
 
 const ElectricityInfo: React.FC = () => {
-  const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['electricityData'],
-    queryFn: fetchElectricityData,
-  })
+  const { data, isLoading, error, refetch } = useElectricityData()
+  const refreshMutation = useRefreshElectricityData()
 
   if (isLoading) {
     return (
@@ -77,9 +60,13 @@ const ElectricityInfo: React.FC = () => {
           <p>{new Date(data?.timestamp || '').toLocaleString('es-ES')}</p>
         </div>
       </div>
-      <button onClick={() => refetch()} className="refresh-btn">
-        <RefreshCw className="btn-icon" />
-        Actualizar Datos
+      <button 
+        onClick={() => refreshMutation.mutate()} 
+        className="refresh-btn"
+        disabled={refreshMutation.isPending}
+      >
+        <RefreshCw className={`btn-icon ${refreshMutation.isPending ? 'animate-spin' : ''}`} />
+        {refreshMutation.isPending ? 'Actualizando...' : 'Actualizar Datos'}
       </button>
     </div>
   )
