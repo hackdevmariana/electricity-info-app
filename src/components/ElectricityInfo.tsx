@@ -9,18 +9,23 @@ import {
   Alert 
 } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { useElectricityData, useRefreshElectricityData } from '../hooks/useElectricityData'
+import { useElectricityWithZustand } from '../hooks/useElectricityWithZustand'
 
 const ElectricityInfo: React.FC = () => {
-  const { data, isLoading, error, refetch } = useElectricityData()
-  const refreshMutation = useRefreshElectricityData()
+  const { 
+    data, 
+    isLoading, 
+    error, 
+    refreshData, 
+    isRefreshing 
+  } = useElectricityWithZustand()
 
   const handleRefresh = () => {
-    refreshMutation.mutate()
+    refreshData()
   }
 
   const handleRetry = () => {
-    refetch()
+    refreshData()
   }
 
   if (isLoading) {
@@ -85,18 +90,18 @@ const ElectricityInfo: React.FC = () => {
       </View>
 
       <TouchableOpacity 
-        style={[styles.refreshButton, refreshMutation.isPending && styles.refreshButtonDisabled]}
+        style={[styles.refreshButton, isRefreshing && styles.refreshButtonDisabled]}
         onPress={handleRefresh}
-        disabled={refreshMutation.isPending}
+        disabled={isRefreshing}
       >
         <Ionicons 
           name="refresh" 
           size={18} 
           color="#ffffff" 
-          style={refreshMutation.isPending ? styles.spinningIcon : null}
+          style={isRefreshing ? styles.spinningIcon : null}
         />
         <Text style={styles.refreshButtonText}>
-          {refreshMutation.isPending ? 'Actualizando...' : 'Actualizar Datos'}
+          {isRefreshing ? 'Actualizando...' : 'Actualizar Datos'}
         </Text>
       </TouchableOpacity>
     </ScrollView>

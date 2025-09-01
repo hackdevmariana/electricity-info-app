@@ -5,6 +5,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 ## 🚀 Características
 
 - **React Query**: Manejo eficiente del estado del servidor y caché
+- **Zustand**: Gestión de estado global ligera y eficiente
 - **Axios**: Cliente HTTP robusto para llamadas a APIs
 - **TypeScript**: Tipado estático para mayor seguridad del código
 - **Expo**: Framework para desarrollo móvil
@@ -18,6 +19,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - TypeScript
 - Expo
 - @tanstack/react-query
+- Zustand
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -56,8 +58,14 @@ npm start
 ```
 src/
 ├── components/          # Componentes React Native
-│   └── ElectricityInfo.tsx
+│   ├── ElectricityInfo.tsx
+│   └── SettingsPanel.tsx
 ├── hooks/              # Custom hooks
+│   ├── useElectricityData.ts
+│   └── useElectricityWithZustand.ts
+├── stores/             # Stores de Zustand
+│   ├── electricityStore.ts
+│   └── settingsStore.ts
 ├── services/           # Servicios de API
 │   └── api.ts
 ├── types/              # Definiciones de tipos TypeScript
@@ -86,6 +94,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Ionicons**: Iconos nativos optimizados para móviles
 - **StyleSheet**: Estilos optimizados para rendimiento móvil
 - **TouchableOpacity**: Componentes táctiles nativos
+
+### Zustand:
+- **Estado global**: Gestión centralizada del estado de la aplicación
+- **Persistencia**: Configuraciones guardadas en AsyncStorage
+- **DevTools**: Integración con Redux DevTools para debugging
+- **TypeScript**: Tipado completo del estado y acciones
+- **Combinación con React Query**: Sincronización automática entre estado local y caché
 
 ## 🎨 Características del Diseño
 
