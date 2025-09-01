@@ -1,26 +1,26 @@
 # Electricity Info App
 
-Una aplicación React moderna para mostrar información sobre electricidad, construida con TypeScript, Vite y React Query.
+Una aplicación móvil React Native para mostrar información sobre electricidad, construida con TypeScript, Expo y React Query.
 
 ## 🚀 Características
 
 - **React Query**: Manejo eficiente del estado del servidor y caché
 - **Axios**: Cliente HTTP robusto para llamadas a APIs
 - **TypeScript**: Tipado estático para mayor seguridad del código
-- **Vite**: Bundler rápido para desarrollo
-- **Lucide React**: Iconos modernos y consistentes
-- **Diseño Moderno**: UI atractiva con efectos de glassmorphism
-- **Responsive**: Diseño adaptativo para móviles y desktop
+- **Expo**: Framework para desarrollo móvil
+- **Ionicons**: Iconos nativos para React Native
+- **Diseño Nativo**: UI optimizada para dispositivos móviles
+- **Cross-platform**: Funciona en iOS y Android
 
 ## 🛠️ Tecnologías
 
-- React 18
+- React Native
 - TypeScript
-- Vite
+- Expo
 - @tanstack/react-query
 - Axios
-- Lucide React
-- CSS3 con efectos modernos
+- Ionicons
+- React Native StyleSheet
 
 ## 📦 Instalación
 
@@ -35,31 +35,33 @@ cd electricity-info-app
 npm install
 ```
 
-3. Inicia el servidor de desarrollo:
+3. Instala Expo Go en tu dispositivo móvil desde App Store o Google Play
+
+4. Inicia el servidor de desarrollo:
 ```bash
-npm run dev
+npm start
 ```
 
-4. Abre tu navegador en `http://localhost:3000`
+5. Escanea el código QR con Expo Go
 
 ## 🏗️ Scripts Disponibles
 
-- `npm run dev` - Inicia el servidor de desarrollo
-- `npm run build` - Construye la aplicación para producción
-- `npm run preview` - Previsualiza la build de producción
+- `npm start` - Inicia el servidor de desarrollo Expo
+- `npm run android` - Ejecuta en emulador Android
+- `npm run ios` - Ejecuta en simulador iOS
+- `npm run web` - Ejecuta en navegador web
 
 ## 🏛️ Estructura del Proyecto
 
 ```
 src/
-├── components/          # Componentes React
+├── components/          # Componentes React Native
 │   └── ElectricityInfo.tsx
 ├── hooks/              # Custom hooks
+├── services/           # Servicios de API
+│   └── api.ts
 ├── types/              # Definiciones de tipos TypeScript
-├── App.tsx             # Componente principal
-├── App.css             # Estilos del componente App
-├── main.tsx            # Punto de entrada
-└── index.css           # Estilos globales
+└── App.tsx             # Componente principal
 ```
 
 ## 🔧 Configuración de React Query y Axios
@@ -79,13 +81,20 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Headers**: Configuración automática de Content-Type
 - **Fallback**: Datos simulados cuando la API no está disponible
 
+### React Native:
+- **Expo**: Framework para desarrollo móvil multiplataforma
+- **Ionicons**: Iconos nativos optimizados para móviles
+- **StyleSheet**: Estilos optimizados para rendimiento móvil
+- **TouchableOpacity**: Componentes táctiles nativos
+
 ## 🎨 Características del Diseño
 
 - Gradientes modernos
 - Efectos de glassmorphism
-- Animaciones suaves
-- Diseño responsive
+- Animaciones suaves optimizadas para móviles
+- Diseño nativo para iOS y Android
 - Paleta de colores atractiva
+- Componentes táctiles responsivos
 
 ## 📱 Uso
 
