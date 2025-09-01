@@ -40,6 +40,18 @@ main {
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-top: 1rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-icon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: white;
+  animation: spin 1s linear infinite reverse;
 }
 
 @keyframes spin {
@@ -104,8 +116,22 @@ main {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-icon {
+  width: 20px;
+  height: 20px;
+  color: rgba(255, 255, 255, 0.8);
+  flex-shrink: 0;
+}
+
 .info-card h3 {
-  margin: 0 0 1rem 0;
+  margin: 0;
   font-size: 1.2rem;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.8);
@@ -132,12 +158,26 @@ main {
   font-size: 1rem;
   transition: all 0.3s ease;
   backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto;
 }
 
 .refresh-btn:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.refresh-btn:hover .btn-icon {
+  animation: spin 1s linear infinite;
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
 }
 
 @media (max-width: 768px) {

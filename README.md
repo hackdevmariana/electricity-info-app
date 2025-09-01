@@ -7,6 +7,7 @@ Una aplicación React moderna para mostrar información sobre electricidad, cons
 - **React Query**: Manejo eficiente del estado del servidor y caché
 - **TypeScript**: Tipado estático para mayor seguridad del código
 - **Vite**: Bundler rápido para desarrollo
+- **Lucide React**: Iconos modernos y consistentes
 - **Diseño Moderno**: UI atractiva con efectos de glassmorphism
 - **Responsive**: Diseño adaptativo para móviles y desktop
 
@@ -16,6 +17,7 @@ Una aplicación React moderna para mostrar información sobre electricidad, cons
 - TypeScript
 - Vite
 - @tanstack/react-query
+- Lucide React
 - CSS3 con efectos modernos
 
 ## 📦 Instalación
