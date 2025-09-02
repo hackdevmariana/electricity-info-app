@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { captureApiError, addApiBreadcrumb } from '../config/sentry'
 
 // Configuración base de axios
 const api = axios.create({
@@ -14,10 +15,18 @@ api.interceptors.request.use(
   (config) => {
     // Aquí puedes agregar headers de autenticación, logging, etc.
     console.log('🚀 Request:', config.method?.toUpperCase(), config.url)
+    
+    // Agregar breadcrumb de Sentry
+    addApiBreadcrumb(config.url || '', config.method || 'GET')
+    
     return config
   },
   (error) => {
     console.error('❌ Request Error:', error)
+    
+    // Capturar error de request en Sentry
+    captureApiError(error, 'request', { url: error.config?.url, method: error.config?.method })
+    
     return Promise.reject(error)
   }
 )
@@ -27,6 +36,10 @@ api.interceptors.response.use(
   (response) => {
     // Aquí puedes procesar las respuestas exitosas
     console.log('✅ Response:', response.status, response.config.url)
+    
+    // Agregar breadcrumb de respuesta exitosa
+    addApiBreadcrumb(response.config.url || '', response.config.method || 'GET', response.status)
+    
     return response
   },
   (error) => {
@@ -34,6 +47,14 @@ api.interceptors.response.use(
     if (error.response) {
       // El servidor respondió con un código de estado fuera del rango 2xx
       console.error('❌ API Error:', error.response.status, error.response.data)
+      
+      // Capturar error de respuesta en Sentry
+      captureApiError(error, 'response', {
+        url: error.config?.url,
+        method: error.config?.method,
+        status: error.response.status,
+        data: error.response.data,
+      })
       
       switch (error.response.status) {
         case 401:
@@ -58,9 +79,20 @@ api.interceptors.response.use(
     } else if (error.request) {
       // La request fue hecha pero no se recibió respuesta
       console.error('❌ Network Error:', error.request)
+      
+      // Capturar error de red en Sentry
+      captureApiError(error, 'network', {
+        url: error.config?.url,
+        method: error.config?.method,
+      })
     } else {
       // Algo más causó el error
       console.error('❌ Error:', error.message)
+      
+      // Capturar error general en Sentry
+      captureApiError(error, 'general', {
+        message: error.message,
+      })
     }
     
     return Promise.reject(error)

@@ -14,6 +14,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **React Native Vector Icons**: Iconos vectoriales de alta calidad
 - **React Navigation**: Navegación entre pantallas
 - **Victory Native**: Gráficos y visualizaciones de datos
+- **Sentry**: Monitoreo de errores y rendimiento
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -30,6 +31,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - React Native Vector Icons
 - React Navigation
 - Victory Native
+- Sentry
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -101,7 +103,8 @@ src/
 │   ├── ElectricityInfoWithNativeWind.tsx
 │   ├── SettingsPanel.tsx
 │   ├── SettingsPanelWithNativeWind.tsx
-│   └── IconExample.tsx
+│   ├── IconExample.tsx
+│   └── SentryErrorBoundary.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -115,7 +118,8 @@ src/
 │   └── victory.ts
 ├── config/             # Configuraciones
 │   ├── navigationConfig.ts
-│   └── victoryTheme.ts
+│   ├── victoryTheme.ts
+│   └── sentry.ts
 └── App.tsx             # Componente principal
 ```
 
@@ -184,6 +188,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Tooltips inteligentes**: Información detallada al tocar
 - **Animaciones suaves**: Transiciones fluidas y atractivas
 - **Datos en tiempo real**: Generación dinámica de datos de electricidad
+
+### Sentry:
+- **Monitoreo de errores**: Captura automática de excepciones
+- **Error boundaries**: Manejo elegante de errores en React
+- **Breadcrumbs**: Seguimiento de acciones del usuario
+- **Monitoreo de rendimiento**: Métricas de transacciones y operaciones
+- **Integración completa**: APIs, navegación, estado y componentes
 
 ## 🎨 Características del Diseño
 

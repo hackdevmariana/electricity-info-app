@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { StatusBar } from 'expo-status-bar'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -7,7 +7,12 @@ import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-na
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import RootNavigator from './src/navigation/RootNavigator'
 import { useAppSettings } from './src/hooks/useElectricityWithZustand'
+import { initSentry } from './src/config/sentry'
+import SentryErrorBoundary from './src/components/SentryErrorBoundary'
 import './src/styles/global.css'
+
+// Inicializar Sentry
+initSentry()
 
 // Crear una instancia de QueryClient
 const queryClient = new QueryClient({
@@ -66,10 +71,12 @@ function AppContent() {
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AppContent />
-      <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProvider>
+    <SentryErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AppContent />
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
+    </SentryErrorBoundary>
   )
 }
 
