@@ -17,6 +17,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **Sentry**: Monitoreo de errores y rendimiento
 - **PostHog**: Analytics y experimentación
 - **Expo Secure Store**: Almacenamiento seguro de datos sensibles
+- **React Native Screens**: Optimización de rendimiento nativo
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -86,7 +87,8 @@ src/
 │   ├── useSentry.ts
 │   ├── useSentryTracing.ts
 │   ├── usePostHogAnalytics.ts
-│   └── useSecureStorage.ts
+│   ├── useSecureStorage.ts
+│   └── useScreens.ts
 ├── navigation/         # Navegación
 │   ├── RootNavigator.tsx
 │   └── MainTabNavigator.tsx
@@ -115,13 +117,20 @@ src/
 │   ├── SentryErrorBoundary.tsx
 │   ├── TracingExample.tsx
 │   ├── PostHogExample.tsx
-│   └── SecureStorageExample.tsx
+│   ├── SecureStorageExample.tsx
+│   └── ScreensExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
 ├── services/           # Servicios de API
 │   ├── api.ts
 │   └── secureStorage.ts
+├── config/             # Configuraciones
+│   ├── navigationConfig.ts
+│   ├── victoryTheme.ts
+│   ├── sentry.ts
+│   ├── posthog.ts
+│   └── screensConfig.ts
 ├── styles/             # Estilos globales
 │   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
@@ -216,6 +225,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Experimentos A/B**: Testing de variantes de UI
 - **Cohortes**: Segmentación de usuarios
 - **Gestión de usuarios**: Identificación y propiedades personalizadas
+
+### React Native Screens:
+- **Optimización nativa**: Componentes nativos para mejor rendimiento
+- **Animaciones fluidas**: Transiciones suaves y optimizadas
+- **Gestión de memoria**: Limpieza automática de pantallas ocultas
+- **Gesture handling**: Navegación por gestos nativa
+- **Configuración por plataforma**: iOS y Android optimizados
 
 ### Expo Secure Store:
 - **Almacenamiento seguro**: Encriptación nativa para datos sensibles

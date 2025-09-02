@@ -5,12 +5,16 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { StyleSheet, View } from 'react-native'
 import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-native-paper'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { enableScreens } from 'react-native-screens'
 import RootNavigator from './src/navigation/RootNavigator'
 import { useAppSettings } from './src/hooks/useElectricityWithZustand'
 import { initSentry } from './src/config/sentry'
 import { initPostHog } from './src/config/posthog'
 import SentryErrorBoundary from './src/components/SentryErrorBoundary'
 import './src/styles/global.css'
+
+// Habilitar react-native-screens para mejor rendimiento
+enableScreens()
 
 // Inicializar Sentry y PostHog
 initSentry()
