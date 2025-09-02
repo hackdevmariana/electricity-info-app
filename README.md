@@ -19,6 +19,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **Expo Secure Store**: Almacenamiento seguro de datos sensibles
 - **React Native Screens**: Optimización de rendimiento nativo
 - **React Native Safe Area Context**: Manejo de áreas seguras
+- **React Native Gesture Handler**: Gestos avanzados nativos
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -90,7 +91,8 @@ src/
 │   ├── usePostHogAnalytics.ts
 │   ├── useSecureStorage.ts
 │   ├── useScreens.ts
-│   └── useSafeArea.ts
+│   ├── useSafeArea.ts
+│   └── useGestureHandler.ts
 ├── navigation/         # Navegación
 │   ├── RootNavigator.tsx
 │   └── MainTabNavigator.tsx
@@ -121,7 +123,8 @@ src/
 │   ├── PostHogExample.tsx
 │   ├── SecureStorageExample.tsx
 │   ├── ScreensExample.tsx
-│   └── SafeAreaExample.tsx
+│   ├── SafeAreaExample.tsx
+│   └── GestureHandlerExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -134,7 +137,8 @@ src/
 │   ├── sentry.ts
 │   ├── posthog.ts
 │   ├── screensConfig.ts
-│   └── safeAreaConfig.ts
+│   ├── safeAreaConfig.ts
+│   └── gestureConfig.ts
 ├── styles/             # Estilos globales
 │   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
@@ -243,6 +247,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Estilos responsivos**: Adaptación automática por tamaño de pantalla
 - **Configuración por tipo**: Main, modal, tabs y header
 - **Integración nativa**: Compatible con todas las librerías
+
+### React Native Gesture Handler:
+- **Gestos nativos**: Pan, tap, long press, pinch, rotation, fling
+- **Configuración por plataforma**: iOS y Android optimizados
+- **Gestos simultáneos**: Múltiples gestos al mismo tiempo
+- **Integración con animaciones**: Native driver y transiciones fluidas
+- **Force Touch**: Soporte para gestos de presión (iOS)
 
 ### Expo Secure Store:
 - **Almacenamiento seguro**: Encriptación nativa para datos sensibles
