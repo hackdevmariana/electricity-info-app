@@ -33,6 +33,12 @@ const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
       onPress: () => navigation.navigate('IconGallery' as never),
     },
     {
+      title: 'Galería de Gráficos',
+      subtitle: 'Ver todos los gráficos disponibles',
+      icon: 'chart',
+      onPress: () => navigation.navigate('Charts' as never),
+    },
+    {
       title: 'Historial de Precios',
       subtitle: 'Ver histórico de precios',
       icon: 'time',

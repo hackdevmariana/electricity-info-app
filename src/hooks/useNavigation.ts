@@ -12,6 +12,7 @@ export const useNavigation = () => {
     // Métodos de navegación específicos de la app
     goToSettings: () => navigation.navigate('Settings'),
     goToIconGallery: () => navigation.navigate('IconGallery'),
+    goToCharts: () => navigation.navigate('Charts'),
     goToElectricityDetails: (region?: string) => 
       navigation.navigate('ElectricityDetails', { region }),
     goToPriceHistory: (days: number = 7) => 

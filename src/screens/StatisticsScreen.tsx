@@ -3,6 +3,9 @@ import { View, ScrollView } from 'react-native'
 import { Text, Card, useTheme, Button } from 'react-native-paper'
 import { useElectricityWithZustand } from '../hooks/useElectricityWithZustand'
 import { NavigationProps } from '../types/navigation'
+import PriceChart from '../components/charts/PriceChart'
+import ConsumptionChart from '../components/charts/ConsumptionChart'
+import RenewableChart from '../components/charts/RenewableChart'
 
 const StatisticsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const theme = useTheme()
@@ -81,6 +84,21 @@ const StatisticsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           Historial 30 días
         </Button>
       </View>
+
+      {/* Gráficos */}
+      <Card className="mt-6 card-glass">
+        <Card.Content className="p-4">
+          <Text variant="titleLarge" className="text-white mb-4 text-center">
+            Gráficos de Electricidad
+          </Text>
+          
+          <View className="space-y-6">
+            <PriceChart title="Precio por Hora" />
+            <ConsumptionChart title="Consumo por Hora" />
+            <RenewableChart title="Energía Renovable" />
+          </View>
+        </Card.Content>
+      </Card>
 
       <Card className="mt-6 card-glass">
         <Card.Content className="p-4">

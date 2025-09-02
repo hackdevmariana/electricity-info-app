@@ -5,6 +5,7 @@ export type RootStackParamList = {
   Main: NavigatorScreenParams<MainTabParamList>
   Settings: undefined
   IconGallery: undefined
+  Charts: undefined
   ElectricityDetails: { region?: string }
   PriceHistory: { days?: number }
 }

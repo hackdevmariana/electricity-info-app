@@ -83,6 +83,7 @@ const ICON_MAPPING = {
   'error': { type: 'MaterialIcons', name: 'error' },
   'loading': { type: 'MaterialIcons', name: 'hourglass-empty' },
   'arrowBack': { type: 'MaterialIcons', name: 'arrow-back' },
+  'chart': { type: 'MaterialIcons', name: 'bar-chart' },
 } as const
 
 // Tipos para TypeScript
@@ -199,5 +200,7 @@ export const useElectricityIcons = () => {
     // Iconos de navegación
     arrowBack: (size: number = 24, color: string = '#ffffff') => 
       getIconProps('arrowBack', size, color),
+    chart: (size: number = 24, color: string = '#ffffff') => 
+      getIconProps('chart', size, color),
   }
 }

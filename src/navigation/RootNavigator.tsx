@@ -7,6 +7,7 @@ import { navigationConfig } from '../config/navigationConfig'
 import MainTabNavigator from './MainTabNavigator'
 import SettingsScreen from '../screens/SettingsScreen'
 import IconGalleryScreen from '../screens/IconGalleryScreen'
+import ChartsScreen from '../screens/ChartsScreen'
 import ElectricityDetailsScreen from '../screens/ElectricityDetailsScreen'
 import PriceHistoryScreen from '../screens/PriceHistoryScreen'
 import { RootStackParamList } from '../types/navigation'
@@ -44,6 +45,13 @@ const RootNavigator: React.FC = () => {
           component={IconGalleryScreen}
           options={{
             title: 'Galería de Iconos',
+          }}
+        />
+        <Stack.Screen
+          name="Charts"
+          component={ChartsScreen}
+          options={{
+            title: 'Galería de Gráficos',
           }}
         />
         <Stack.Screen

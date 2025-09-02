@@ -13,6 +13,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **NativeWind**: Tailwind CSS para React Native
 - **React Native Vector Icons**: Iconos vectoriales de alta calidad
 - **React Navigation**: Navegación entre pantallas
+- **Victory Native**: Gráficos y visualizaciones de datos
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -28,6 +29,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - NativeWind
 - React Native Vector Icons
 - React Navigation
+- Victory Native
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -85,8 +87,21 @@ src/
 │   ├── ProfileScreen.tsx
 │   ├── SettingsScreen.tsx
 │   ├── IconGalleryScreen.tsx
+│   ├── ChartsScreen.tsx
 │   ├── ElectricityDetailsScreen.tsx
 │   └── PriceHistoryScreen.tsx
+├── components/         # Componentes React Native
+│   ├── charts/         # Componentes de gráficos
+│   │   ├── PriceChart.tsx
+│   │   ├── ConsumptionChart.tsx
+│   │   ├── RenewableChart.tsx
+│   │   ├── EnergyDistributionChart.tsx
+│   │   └── ChartGallery.tsx
+│   ├── ElectricityInfo.tsx
+│   ├── ElectricityInfoWithNativeWind.tsx
+│   ├── SettingsPanel.tsx
+│   ├── SettingsPanelWithNativeWind.tsx
+│   └── IconExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -96,7 +111,11 @@ src/
 │   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
 │   ├── nativewind.d.ts
-│   └── navigation.ts
+│   ├── navigation.ts
+│   └── victory.ts
+├── config/             # Configuraciones
+│   ├── navigationConfig.ts
+│   └── victoryTheme.ts
 └── App.tsx             # Componente principal
 ```
 
@@ -158,6 +177,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **TypeScript**: Tipado completo para rutas y parámetros
 - **Temas integrados**: Headers y tabs con el tema de la app
 - **Navegación anidada**: Stack dentro de tabs
+
+### Victory Native:
+- **Gráficos interactivos**: Líneas, barras, áreas y circulares
+- **Temas personalizados**: Adaptados al modo oscuro/claro
+- **Tooltips inteligentes**: Información detallada al tocar
+- **Animaciones suaves**: Transiciones fluidas y atractivas
+- **Datos en tiempo real**: Generación dinámica de datos de electricidad
 
 ## 🎨 Características del Diseño
 
