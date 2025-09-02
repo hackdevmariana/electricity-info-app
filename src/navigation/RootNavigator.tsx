@@ -2,6 +2,8 @@ import React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { useTheme } from 'react-native-paper'
+import { Platform } from 'react-native'
+import { navigationConfig } from '../config/navigationConfig'
 import MainTabNavigator from './MainTabNavigator'
 import SettingsScreen from '../screens/SettingsScreen'
 import IconGalleryScreen from '../screens/IconGalleryScreen'
@@ -18,15 +20,7 @@ const RootNavigator: React.FC = () => {
     <NavigationContainer>
       <Stack.Navigator
         screenOptions={{
-          headerStyle: {
-            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-          },
-          headerTintColor: '#ffffff',
-          headerTitleStyle: {
-            fontWeight: '600',
-          },
-          headerShadowVisible: false,
-          headerBlurEffect: 'light',
+          ...navigationConfig.stack.screenOptions,
           contentStyle: {
             backgroundColor: theme.colors.background,
           },

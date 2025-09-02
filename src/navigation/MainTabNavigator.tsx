@@ -2,6 +2,7 @@ import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useTheme } from 'react-native-paper'
 import { useElectricityIcons } from '../hooks/useVectorIcons'
+import { navigationConfig } from '../config/navigationConfig'
 import HomeScreen from '../screens/HomeScreen'
 import StatisticsScreen from '../screens/StatisticsScreen'
 import AlertsScreen from '../screens/AlertsScreen'
@@ -17,21 +18,8 @@ const MainTabNavigator: React.FC = () => {
   return (
     <Tab.Navigator
       screenOptions={{
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: 'rgba(255, 255, 255, 0.1)',
-          borderTopColor: 'rgba(255, 255, 255, 0.2)',
-          borderTopWidth: 1,
-          paddingBottom: 5,
-          paddingTop: 5,
-          height: 60,
-        },
+        ...navigationConfig.tabs.screenOptions,
         tabBarActiveTintColor: theme.colors.secondary,
-        tabBarInactiveTintColor: 'rgba(255, 255, 255, 0.6)',
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '500',
-        },
       }}
     >
       <Tab.Screen
