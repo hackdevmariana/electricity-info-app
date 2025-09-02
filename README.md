@@ -12,6 +12,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **React Native Paper**: UI components con Material Design
 - **NativeWind**: Tailwind CSS para React Native
 - **React Native Vector Icons**: Iconos vectoriales de alta calidad
+- **React Navigation**: Navegación entre pantallas
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -26,6 +27,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - React Native Paper
 - NativeWind
 - React Native Vector Icons
+- React Navigation
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -73,6 +75,18 @@ src/
 │   ├── useElectricityData.ts
 │   ├── useElectricityWithZustand.ts
 │   └── useVectorIcons.ts
+├── navigation/         # Navegación
+│   ├── RootNavigator.tsx
+│   └── MainTabNavigator.tsx
+├── screens/            # Pantallas de la aplicación
+│   ├── HomeScreen.tsx
+│   ├── StatisticsScreen.tsx
+│   ├── AlertsScreen.tsx
+│   ├── ProfileScreen.tsx
+│   ├── SettingsScreen.tsx
+│   ├── IconGalleryScreen.tsx
+│   ├── ElectricityDetailsScreen.tsx
+│   └── PriceHistoryScreen.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -81,7 +95,8 @@ src/
 ├── styles/             # Estilos globales
 │   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
-│   └── nativewind.d.ts
+│   ├── nativewind.d.ts
+│   └── navigation.ts
 └── App.tsx             # Componente principal
 ```
 
@@ -136,6 +151,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Mapeo por categorías**: Organización por funcionalidad
 - **TypeScript completo**: Tipado fuerte para iconos
 - **Fallback automático**: Manejo de errores robusto
+
+### React Navigation:
+- **Stack Navigation**: Navegación entre pantallas con transiciones
+- **Tab Navigation**: Navegación por tabs en la parte inferior
+- **TypeScript**: Tipado completo para rutas y parámetros
+- **Temas integrados**: Headers y tabs con el tema de la app
+- **Navegación anidada**: Stack dentro de tabs
 
 ## 🎨 Características del Diseño
 

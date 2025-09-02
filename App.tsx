@@ -5,7 +5,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { StyleSheet, View } from 'react-native'
 import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-native-paper'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
-import ElectricityInfo from './src/components/ElectricityInfo'
+import RootNavigator from './src/navigation/RootNavigator'
 import { useAppSettings } from './src/hooks/useElectricityWithZustand'
 import './src/styles/global.css'
 
@@ -57,7 +57,7 @@ function AppContent() {
       <SafeAreaProvider>
         <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
           <StatusBar style="light" />
-          <ElectricityInfo />
+          <RootNavigator />
         </View>
       </SafeAreaProvider>
     </PaperProvider>
