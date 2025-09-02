@@ -18,6 +18,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **PostHog**: Analytics y experimentación
 - **Expo Secure Store**: Almacenamiento seguro de datos sensibles
 - **React Native Screens**: Optimización de rendimiento nativo
+- **React Native Safe Area Context**: Manejo de áreas seguras
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -88,7 +89,8 @@ src/
 │   ├── useSentryTracing.ts
 │   ├── usePostHogAnalytics.ts
 │   ├── useSecureStorage.ts
-│   └── useScreens.ts
+│   ├── useScreens.ts
+│   └── useSafeArea.ts
 ├── navigation/         # Navegación
 │   ├── RootNavigator.tsx
 │   └── MainTabNavigator.tsx
@@ -118,7 +120,8 @@ src/
 │   ├── TracingExample.tsx
 │   ├── PostHogExample.tsx
 │   ├── SecureStorageExample.tsx
-│   └── ScreensExample.tsx
+│   ├── ScreensExample.tsx
+│   └── SafeAreaExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -130,7 +133,8 @@ src/
 │   ├── victoryTheme.ts
 │   ├── sentry.ts
 │   ├── posthog.ts
-│   └── screensConfig.ts
+│   ├── screensConfig.ts
+│   └── safeAreaConfig.ts
 ├── styles/             # Estilos globales
 │   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
@@ -232,6 +236,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Gestión de memoria**: Limpieza automática de pantallas ocultas
 - **Gesture handling**: Navegación por gestos nativa
 - **Configuración por plataforma**: iOS y Android optimizados
+
+### React Native Safe Area Context:
+- **Áreas seguras**: Manejo automático de notches y status bars
+- **Detección de dispositivos**: iPhone, iPad y Android específicos
+- **Estilos responsivos**: Adaptación automática por tamaño de pantalla
+- **Configuración por tipo**: Main, modal, tabs y header
+- **Integración nativa**: Compatible con todas las librerías
 
 ### Expo Secure Store:
 - **Almacenamiento seguro**: Encriptación nativa para datos sensibles
