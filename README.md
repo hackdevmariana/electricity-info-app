@@ -16,6 +16,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **Victory Native**: Gráficos y visualizaciones de datos
 - **Sentry**: Monitoreo de errores y rendimiento
 - **PostHog**: Analytics y experimentación
+- **Expo Secure Store**: Almacenamiento seguro de datos sensibles
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -84,7 +85,8 @@ src/
 │   ├── useVictoryCharts.ts
 │   ├── useSentry.ts
 │   ├── useSentryTracing.ts
-│   └── usePostHogAnalytics.ts
+│   ├── usePostHogAnalytics.ts
+│   └── useSecureStorage.ts
 ├── navigation/         # Navegación
 │   ├── RootNavigator.tsx
 │   └── MainTabNavigator.tsx
@@ -112,12 +114,14 @@ src/
 │   ├── IconExample.tsx
 │   ├── SentryErrorBoundary.tsx
 │   ├── TracingExample.tsx
-│   └── PostHogExample.tsx
+│   ├── PostHogExample.tsx
+│   └── SecureStorageExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
 ├── services/           # Servicios de API
-│   └── api.ts
+│   ├── api.ts
+│   └── secureStorage.ts
 ├── styles/             # Estilos globales
 │   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
@@ -212,6 +216,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Experimentos A/B**: Testing de variantes de UI
 - **Cohortes**: Segmentación de usuarios
 - **Gestión de usuarios**: Identificación y propiedades personalizadas
+
+### Expo Secure Store:
+- **Almacenamiento seguro**: Encriptación nativa para datos sensibles
+- **Autenticación biométrica**: Opcional para acceso a datos críticos
+- **Gestión de credenciales**: Usuarios y contraseñas seguras
+- **Tokens de autenticación**: JWT con expiración automática
+- **Configuración sensible**: Claves de API y datos críticos
 
 ## 🎨 Características del Diseño
 
