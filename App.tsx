@@ -8,11 +8,13 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 import RootNavigator from './src/navigation/RootNavigator'
 import { useAppSettings } from './src/hooks/useElectricityWithZustand'
 import { initSentry } from './src/config/sentry'
+import { initPostHog } from './src/config/posthog'
 import SentryErrorBoundary from './src/components/SentryErrorBoundary'
 import './src/styles/global.css'
 
-// Inicializar Sentry
+// Inicializar Sentry y PostHog
 initSentry()
+initPostHog()
 
 // Crear una instancia de QueryClient
 const queryClient = new QueryClient({

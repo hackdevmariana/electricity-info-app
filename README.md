@@ -15,6 +15,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **React Navigation**: Navegación entre pantallas
 - **Victory Native**: Gráficos y visualizaciones de datos
 - **Sentry**: Monitoreo de errores y rendimiento
+- **PostHog**: Analytics y experimentación
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -82,7 +83,8 @@ src/
 │   ├── useNavigation.ts
 │   ├── useVictoryCharts.ts
 │   ├── useSentry.ts
-│   └── useSentryTracing.ts
+│   ├── useSentryTracing.ts
+│   └── usePostHogAnalytics.ts
 ├── navigation/         # Navegación
 │   ├── RootNavigator.tsx
 │   └── MainTabNavigator.tsx
@@ -109,7 +111,8 @@ src/
 │   ├── SettingsPanelWithNativeWind.tsx
 │   ├── IconExample.tsx
 │   ├── SentryErrorBoundary.tsx
-│   └── TracingExample.tsx
+│   ├── TracingExample.tsx
+│   └── PostHogExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -124,7 +127,8 @@ src/
 ├── config/             # Configuraciones
 │   ├── navigationConfig.ts
 │   ├── victoryTheme.ts
-│   └── sentry.ts
+│   ├── sentry.ts
+│   └── posthog.ts
 └── App.tsx             # Componente principal
 ```
 
@@ -201,6 +205,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Monitoreo de rendimiento**: Métricas de transacciones y operaciones
 - **Tracing avanzado**: Spans anidados y transacciones detalladas
 - **Integración completa**: APIs, navegación, estado y componentes
+
+### PostHog:
+- **Analytics avanzado**: Tracking de eventos y comportamiento del usuario
+- **Feature flags**: Control de funcionalidades por usuario
+- **Experimentos A/B**: Testing de variantes de UI
+- **Cohortes**: Segmentación de usuarios
+- **Gestión de usuarios**: Identificación y propiedades personalizadas
 
 ## 🎨 Características del Diseño
 
