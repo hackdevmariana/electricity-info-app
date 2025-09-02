@@ -78,7 +78,11 @@ src/
 ├── hooks/              # Custom hooks
 │   ├── useElectricityData.ts
 │   ├── useElectricityWithZustand.ts
-│   └── useVectorIcons.ts
+│   ├── useVectorIcons.ts
+│   ├── useNavigation.ts
+│   ├── useVictoryCharts.ts
+│   ├── useSentry.ts
+│   └── useSentryTracing.ts
 ├── navigation/         # Navegación
 │   ├── RootNavigator.tsx
 │   └── MainTabNavigator.tsx
@@ -104,7 +108,8 @@ src/
 │   ├── SettingsPanel.tsx
 │   ├── SettingsPanelWithNativeWind.tsx
 │   ├── IconExample.tsx
-│   └── SentryErrorBoundary.tsx
+│   ├── SentryErrorBoundary.tsx
+│   └── TracingExample.tsx
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -194,6 +199,7 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Error boundaries**: Manejo elegante de errores en React
 - **Breadcrumbs**: Seguimiento de acciones del usuario
 - **Monitoreo de rendimiento**: Métricas de transacciones y operaciones
+- **Tracing avanzado**: Spans anidados y transacciones detalladas
 - **Integración completa**: APIs, navegación, estado y componentes
 
 ## 🎨 Características del Diseño

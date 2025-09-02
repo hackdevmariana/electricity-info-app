@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/react-native'
+import { Integrations } from '@sentry/tracing'
 
 // Configuración de Sentry para React Native
 export const initSentry = () => {
@@ -55,6 +56,10 @@ export const initSentry = () => {
       // Integración para React Navigation
       new Sentry.ReactNavigationInstrumentation({
         routingInstrumentation: new Sentry.ReactNavigationInstrumentation(),
+      }),
+      // Integración para tracing avanzado
+      new Integrations.BrowserTracing({
+        tracePropagationTargets: ['localhost', 'api.electricity.com'],
       }),
     ],
     

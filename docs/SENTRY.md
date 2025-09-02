@@ -7,16 +7,18 @@
 4. [Hooks Personalizados](#hooks-personalizados)
 5. [Integración con APIs](#integración-con-apis)
 6. [Monitoreo de Rendimiento](#monitoreo-de-rendimiento)
-7. [Breadcrumbs](#breadcrumbs)
-8. [Contexto y Tags](#contexto-y-tags)
-9. [Mejores Prácticas](#mejores-prácticas)
-10. [Troubleshooting](#troubleshooting)
+7. [Tracing Avanzado](#tracing-avanzado)
+8. [Breadcrumbs](#breadcrumbs)
+9. [Contexto y Tags](#contexto-y-tags)
+10. [Mejores Prácticas](#mejores-prácticas)
+11. [Troubleshooting](#troubleshooting)
 
 ## 🚀 Instalación y Configuración
 
 ### Dependencias Instaladas
 ```bash
 npm install @sentry/react-native
+npm install @sentry/tracing
 ```
 
 ### Configuración Base
@@ -231,6 +233,195 @@ const measurePerformance = (operation: string, fn: () => any) => {
     throw error
   }
 }
+```
+
+## 🔗 Tracing Avanzado
+
+### Instalación de Tracing
+```bash
+npm install @sentry/tracing
+```
+
+### Configuración de Tracing
+```typescript
+import { Integrations } from '@sentry/tracing'
+
+Sentry.init({
+  // ... otras configuraciones
+  integrations: [
+    new Sentry.ReactNavigationInstrumentation({
+      routingInstrumentation: new Sentry.ReactNavigationInstrumentation(),
+    }),
+    new Integrations.BrowserTracing({
+      tracePropagationTargets: ['localhost', 'api.electricity.com'],
+    }),
+  ],
+})
+```
+
+### Hook de Tracing Avanzado
+```typescript
+import { useSentryTracing } from '../hooks/useSentryTracing'
+
+const MyComponent = () => {
+  const tracing = useSentryTracing()
+  
+  const handleComplexOperation = async () => {
+    await tracing.measureOperation('complex_task', 'app.task', async () => {
+      // Tu operación compleja aquí
+    })
+  }
+  
+  return <Button onPress={handleComplexOperation}>Ejecutar</Button>
+}
+```
+
+### Spans Anidados
+```typescript
+const tracing = useSentryTracing()
+
+const complexOperation = async () => {
+  const transaction = tracing.startTransaction('complex_operation', 'app.operation')
+  
+  try {
+    // Primer span: carga de datos
+    const dataSpan = tracing.createSpan('complex_operation', 'load_data', 'data.load')
+    await loadData()
+    dataSpan?.finish()
+
+    // Segundo span: procesamiento
+    const processSpan = tracing.createSpan('complex_operation', 'process_data', 'data.process')
+    await processData()
+    processSpan?.finish()
+
+    transaction.setStatus('ok')
+  } catch (error) {
+    transaction.setStatus('error')
+    throw error
+  } finally {
+    tracing.finishTransaction('complex_operation')
+  }
+}
+```
+
+### Medición de Operaciones Específicas
+
+#### API Calls
+```typescript
+const tracing = useSentryTracing()
+
+const loadElectricityData = async () => {
+  return await tracing.measureApiCall('/electricity/current', 'GET', async () => {
+    return await electricityAPI.getElectricityData()
+  })
+}
+```
+
+#### Data Processing
+```typescript
+const tracing = useSentryTracing()
+
+const processElectricityData = () => {
+  tracing.measureDataProcessing('electricity', () => {
+    // Procesamiento de datos
+    const processedData = {
+      ...data,
+      processedAt: new Date().toISOString(),
+    }
+  })
+}
+```
+
+#### User Interactions
+```typescript
+const tracing = useSentryTracing()
+
+const handleUserAction = () => {
+  tracing.measureUserInteraction('refresh_data', async () => {
+    await refetch()
+  })
+}
+```
+
+#### Navigation
+```typescript
+const tracing = useSentryTracing()
+
+const navigateToScreen = () => {
+  tracing.measureNavigation('HomeScreen', 'DetailsScreen', () => {
+    navigation.navigate('Details')
+  })
+}
+```
+
+#### Component Rendering
+```typescript
+const tracing = useSentryTracing()
+
+const MyComponent = () => {
+  useEffect(() => {
+    tracing.measureComponentRender('MyComponent', () => {
+      // Lógica de renderizado
+    })
+  }, [tracing])
+  
+  return <View />
+}
+```
+
+#### Chart Rendering
+```typescript
+const tracing = useSentryTracing()
+
+const PriceChart = () => {
+  useEffect(() => {
+    tracing.measureChartRender('PriceChart', () => {
+      // Renderizado del gráfico
+    })
+  }, [tracing])
+  
+  return <VictoryChart />
+}
+```
+
+### Gestión de Transacciones
+```typescript
+const tracing = useSentryTracing()
+
+// Ver transacciones activas
+const showActive = () => {
+  const active = tracing.getActiveTransactions()
+  console.log('Transacciones activas:', active)
+}
+
+// Limpiar transacciones
+const clearAll = () => {
+  tracing.clearActiveTransactions()
+}
+
+// Agregar contexto
+const addContext = () => {
+  tracing.addTransactionContext('my_transaction', {
+    userId: '123',
+    region: 'Madrid',
+  })
+}
+
+// Agregar tags
+const addTags = () => {
+  tracing.addTransactionTags('my_transaction', {
+    environment: 'production',
+    version: '1.0.0',
+  })
+}
+```
+
+### Componente de Ejemplo
+```typescript
+import TracingExample from '../components/TracingExample'
+
+// Usar en tu app
+<TracingExample />
 ```
 
 ## 🍞 Breadcrumbs
