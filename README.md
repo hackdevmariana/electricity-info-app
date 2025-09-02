@@ -11,6 +11,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **Expo**: Framework para desarrollo móvil
 - **React Native Paper**: UI components con Material Design
 - **NativeWind**: Tailwind CSS para React Native
+- **React Native Vector Icons**: Iconos vectoriales de alta calidad
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -24,6 +25,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - Zustand
 - React Native Paper
 - NativeWind
+- React Native Vector Icons
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -65,10 +67,12 @@ src/
 │   ├── ElectricityInfo.tsx
 │   ├── ElectricityInfoWithNativeWind.tsx
 │   ├── SettingsPanel.tsx
-│   └── SettingsPanelWithNativeWind.tsx
+│   ├── SettingsPanelWithNativeWind.tsx
+│   └── IconExample.tsx
 ├── hooks/              # Custom hooks
 │   ├── useElectricityData.ts
-│   └── useElectricityWithZustand.ts
+│   ├── useElectricityWithZustand.ts
+│   └── useVectorIcons.ts
 ├── stores/             # Stores de Zustand
 │   ├── electricityStore.ts
 │   └── settingsStore.ts
@@ -125,6 +129,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Responsive**: Diseño adaptativo con breakpoints
 - **Customización**: Temas y colores personalizables
 - **Productividad**: Desarrollo más rápido con clases predefinidas
+
+### React Native Vector Icons:
+- **10 familias de iconos**: MaterialIcons, Ionicons, FontAwesome, etc.
+- **Hook personalizado**: Gestión centralizada de iconos
+- **Mapeo por categorías**: Organización por funcionalidad
+- **TypeScript completo**: Tipado fuerte para iconos
+- **Fallback automático**: Manejo de errores robusto
 
 ## 🎨 Características del Diseño
 

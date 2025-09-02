@@ -15,11 +15,12 @@ import {
   IconButton,
   Divider
 } from 'react-native-paper'
-import { Ionicons } from '@expo/vector-icons'
+import { useElectricityIcons } from '../hooks/useVectorIcons'
 import { useElectricityWithZustand } from '../hooks/useElectricityWithZustand'
 
 const ElectricityInfo: React.FC = () => {
   const theme = useTheme()
+  const icons = useElectricityIcons()
   const { 
     data, 
     isLoading, 
@@ -78,7 +79,10 @@ const ElectricityInfo: React.FC = () => {
         <Card style={styles.infoCard} mode="outlined">
           <Card.Content>
             <View style={styles.cardHeader}>
-              <Ionicons name="flash" size={24} color={theme.colors.secondary} />
+              {(() => {
+                const { IconComponent, name } = icons.flash(24, theme.colors.secondary)
+                return <IconComponent name={name} size={24} color={theme.colors.secondary} />
+              })()}
               <Text variant="titleMedium" style={styles.cardTitle}>
                 Precio Actual
               </Text>
@@ -92,7 +96,10 @@ const ElectricityInfo: React.FC = () => {
         <Card style={styles.infoCard} mode="outlined">
           <Card.Content>
             <View style={styles.cardHeader}>
-              <Ionicons name="location" size={24} color={theme.colors.secondary} />
+              {(() => {
+                const { IconComponent, name } = icons.location(24, theme.colors.secondary)
+                return <IconComponent name={name} size={24} color={theme.colors.secondary} />
+              })()}
               <Text variant="titleMedium" style={styles.cardTitle}>
                 Región
               </Text>
@@ -106,7 +113,10 @@ const ElectricityInfo: React.FC = () => {
         <Card style={styles.infoCard} mode="outlined">
           <Card.Content>
             <View style={styles.cardHeader}>
-              <Ionicons name="leaf" size={24} color={theme.colors.secondary} />
+              {(() => {
+                const { IconComponent, name } = icons.leaf(24, theme.colors.secondary)
+                return <IconComponent name={name} size={24} color={theme.colors.secondary} />
+              })()}
               <Text variant="titleMedium" style={styles.cardTitle}>
                 Energía Renovable
               </Text>
@@ -120,7 +130,10 @@ const ElectricityInfo: React.FC = () => {
         <Card style={styles.infoCard} mode="outlined">
           <Card.Content>
             <View style={styles.cardHeader}>
-              <Ionicons name="time" size={24} color={theme.colors.secondary} />
+              {(() => {
+                const { IconComponent, name } = icons.time(24, theme.colors.secondary)
+                return <IconComponent name={name} size={24} color={theme.colors.secondary} />
+              })()}
               <Text variant="titleMedium" style={styles.cardTitle}>
                 Última Actualización
               </Text>
@@ -137,13 +150,10 @@ const ElectricityInfo: React.FC = () => {
         onPress={handleRefresh}
         disabled={isRefreshing}
         loading={isRefreshing}
-        icon={({ size, color }) => (
-          <Ionicons 
-            name="refresh" 
-            size={size} 
-            color={color}
-          />
-        )}
+        icon={({ size, color }) => {
+          const { IconComponent, name } = icons.refresh(size, color)
+          return <IconComponent name={name} size={size} color={color} />
+        }}
         style={styles.refreshButton}
         buttonColor={theme.colors.secondary}
       >
