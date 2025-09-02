@@ -10,6 +10,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - **TypeScript**: Tipado estático para mayor seguridad del código
 - **Expo**: Framework para desarrollo móvil
 - **React Native Paper**: UI components con Material Design
+- **NativeWind**: Tailwind CSS para React Native
 - **Ionicons**: Iconos nativos para React Native
 - **Diseño Nativo**: UI optimizada para dispositivos móviles
 - **Cross-platform**: Funciona en iOS y Android
@@ -22,6 +23,7 @@ Una aplicación móvil React Native para mostrar información sobre electricidad
 - @tanstack/react-query
 - Zustand
 - React Native Paper
+- NativeWind
 - Axios
 - Ionicons
 - React Native StyleSheet
@@ -61,7 +63,9 @@ npm start
 src/
 ├── components/          # Componentes React Native
 │   ├── ElectricityInfo.tsx
-│   └── SettingsPanel.tsx
+│   ├── ElectricityInfoWithNativeWind.tsx
+│   ├── SettingsPanel.tsx
+│   └── SettingsPanelWithNativeWind.tsx
 ├── hooks/              # Custom hooks
 │   ├── useElectricityData.ts
 │   └── useElectricityWithZustand.ts
@@ -70,7 +74,10 @@ src/
 │   └── settingsStore.ts
 ├── services/           # Servicios de API
 │   └── api.ts
+├── styles/             # Estilos globales
+│   └── global.css
 ├── types/              # Definiciones de tipos TypeScript
+│   └── nativewind.d.ts
 └── App.tsx             # Componente principal
 ```
 
@@ -111,6 +118,13 @@ La aplicación está configurada con React Query y Axios para manejar:
 - **Accesibilidad**: Componentes optimizados para accesibilidad
 - **Consistencia**: UI uniforme y profesional
 - **Tipografía**: Sistema de tipografía escalable
+
+### NativeWind:
+- **Tailwind CSS**: Utilidades CSS para React Native
+- **Clases utilitarias**: Sistema de clases para estilos rápidos
+- **Responsive**: Diseño adaptativo con breakpoints
+- **Customización**: Temas y colores personalizables
+- **Productividad**: Desarrollo más rápido con clases predefinidas
 
 ## 🎨 Características del Diseño
 

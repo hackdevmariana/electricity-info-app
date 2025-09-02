@@ -7,6 +7,7 @@ import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-na
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import ElectricityInfo from './src/components/ElectricityInfo'
 import { useAppSettings } from './src/hooks/useElectricityWithZustand'
+import './src/styles/global.css'
 
 // Crear una instancia de QueryClient
 const queryClient = new QueryClient({
