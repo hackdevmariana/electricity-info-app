@@ -13,7 +13,6 @@ import {
   NativeViewGestureHandler,
   State,
   Directions,
-  runOnJS,
 } from 'react-native-gesture-handler'
 
 // Configuración de React Native Gesture Handler
@@ -382,7 +381,6 @@ export {
   NativeViewGestureHandler,
   State,
   Directions,
-  runOnJS,
 }
 
 export default gestureConfig

@@ -27,7 +27,8 @@
   "include": [
     "src",
     "src/types/nativewind.d.ts",
-    "src/types/safe-area.d.ts"
+    "src/types/safe-area.d.ts",
+    "src/types/gesture-handler.d.ts"
   ],
   "references": [
     {
