@@ -8,6 +8,7 @@ import {
   getResponsiveSpacing, 
   getResponsiveBorderRadius 
 } from '../config/safeAreaConfig'
+import { SafeAreaConfig } from '../types/safe-area'
 
 // Hook personalizado para Safe Area Context
 export const useSafeArea = () => {
@@ -51,7 +52,7 @@ export const useSafeArea = () => {
   }, [width, height])
 
   // Obtener configuración de Safe Area para diferentes tipos de pantalla
-  const getScreenSafeArea = useCallback((screenType: 'main' | 'modal' | 'tabs' | 'header' = 'main') => {
+  const getScreenSafeArea = useCallback((screenType: 'main' | 'modal' | 'tabs' | 'header' = 'main'): SafeAreaConfig => {
     const baseInsets = {
       top: insets.top,
       bottom: insets.bottom,
@@ -242,7 +243,7 @@ export const useSafeArea = () => {
   }, [deviceInfo])
 
   // Obtener configuración de bordes redondeados para diferentes tamaños de pantalla
-  const getResponsiveBorderRadius = useCallback(() => {
+  const getResponsiveBorderRadiusConfig = useCallback(() => {
     if (deviceInfo.isXLargeScreen) {
       return {
         small: safeAreaConfig.borderRadius.lg,
@@ -268,7 +269,7 @@ export const useSafeArea = () => {
     }
     
     return {
-      small: safeAreaConfig.borderRadius.xs || 2,
+      small: 2,
       medium: safeAreaConfig.borderRadius.sm,
       large: safeAreaConfig.borderRadius.md,
     }
@@ -283,9 +284,9 @@ export const useSafeArea = () => {
       safeAreaConfig: safeAreaConfig,
       responsivePadding: getResponsivePadding(),
       responsiveMargins: getResponsiveMargins(),
-      responsiveBorderRadius: getResponsiveBorderRadius(),
+      responsiveBorderRadius: getResponsiveBorderRadiusConfig(),
     }
-  }, [insets, platformConfig, deviceInfo, getResponsivePadding, getResponsiveMargins, getResponsiveBorderRadius])
+  }, [insets, platformConfig, deviceInfo, getResponsivePadding, getResponsiveMargins, getResponsiveBorderRadiusConfig])
 
   return {
     // Insets nativos
@@ -311,7 +312,7 @@ export const useSafeArea = () => {
     // Funciones responsivas
     getResponsivePadding,
     getResponsiveMargins,
-    getResponsiveBorderRadius,
+    getResponsiveBorderRadiusConfig,
     
     // Funciones de debugging
     getDebugInfo,

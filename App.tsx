@@ -7,6 +7,7 @@ import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme } from 'react-na
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { enableScreens } from 'react-native-screens'
 import 'react-native-gesture-handler'
+import 'react-native-reanimated'
 import RootNavigator from './src/navigation/RootNavigator'
 import { useAppSettings } from './src/hooks/useElectricityWithZustand'
 import { initSentry } from './src/config/sentry'

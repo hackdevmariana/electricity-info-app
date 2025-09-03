@@ -109,7 +109,7 @@ const SafeAreaExample: React.FC = () => {
     try {
       const padding = safeArea.getResponsivePadding()
       const margins = safeArea.getResponsiveMargins()
-      const borderRadius = safeArea.getResponsiveBorderRadius()
+      const borderRadius = safeArea.getResponsiveBorderRadiusConfig()
       
       showSuccess('Espaciado responsivo calculado')
       console.log('Padding responsivo:', padding)

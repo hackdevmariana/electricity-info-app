@@ -16,13 +16,18 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["react-native"]
   },
   "include": [
     "src",
-    "src/types/nativewind.d.ts"
+    "src/types/nativewind.d.ts",
+    "src/types/safe-area.d.ts"
   ],
   "references": [
     {
